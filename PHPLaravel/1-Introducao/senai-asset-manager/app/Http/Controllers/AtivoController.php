@@ -37,4 +37,46 @@ class AtivoController extends Controller
         ]);
     }
 
+    public function setores(): JsonResponse
+{
+    $setores = [
+        [
+            'nome' => 'Usinagem',
+            'quantidade_maquinas' => 15,
+            'eficiencia_media' => 92.5
+        ],
+        [
+            'nome' => 'Estamparia',
+            'quantidade_maquinas' => 10,
+            'eficiencia_media' => 87.3
+        ],
+        [
+            'nome' => 'Montagem Robótica',
+            'quantidade_maquinas' => 8,
+            'eficiencia_media' => 96.8
+        ]
+    ];
+
+    return response()->json($setores);
+}
+
+public function detalhar(string $codigo): JsonResponse
+{
+    $ativos = [
+        'PAT-001' => ['tensao' => '220V', 'horas_uso' => 1200],
+        'PAT-002' => ['tensao' => '380V', 'horas_uso' => 2500],
+        'PAT-003' => ['tensao' => '440V', 'horas_uso' => 800],
+    ];
+
+    if (!preg_match('/^PAT-\d{3}$/', $codigo)) {
+        return response()->json(['erro' => 'Código inválido.'], 400);
+    }
+
+    if (!isset($ativos[$codigo])) {
+        return response()->json(['erro' => 'Ativo não encontrado.'], 404);
+    }
+
+    return response()->json(['codigo' => $codigo] + $ativos[$codigo]);
+}
+
 }

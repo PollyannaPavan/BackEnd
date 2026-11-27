@@ -20,5 +20,21 @@ Route::get("/clientes/setor/{setor?}", [ClienteController::class, "filtrarPorSet
     ->name("clientes.setor")
     ->whereAlphaNumeric("setor");
 
+Route::get('/setores', [AtivoController::class, 'setores'])
+    ->name('ativos.setores');
+
+Route::get('/ativos/{codigo}', [AtivoController::class, 'detalhar'])
+    ->name('ativos.detalhar');
+
 // Rota de Produtos
 Route::resource("produtos", ProdutoController::class)->whereNumber("produtos");
+
+Route::get('/healthz', function () {
+    return response()->json([
+        'status' => 'UP',
+        'uptime_segundos' => defined('LARAVEL_START')
+            ? round(microtime(true) - LARAVEL_START, 2)
+            : 0,
+        'memoria_mb' => round(memory_get_usage(true) / 1024 / 1024, 2)
+    ]);
+});
