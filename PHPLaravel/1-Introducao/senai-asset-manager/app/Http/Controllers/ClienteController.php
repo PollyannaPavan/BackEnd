@@ -49,7 +49,7 @@ class ClienteController extends Controller
     /**
      * Exibir os detalhes de um cliente específico
      */
-    public function show(int $id) : View 
+    public function show(string $id) : View 
     {
         //busca as informações do cliente no BD
         $cliente = Cliente::findOrFail($id);
@@ -110,4 +110,61 @@ class ClienteController extends Controller
         ]);
     }
 
+        /**
+     * Exibe os contratos de um cliente em determinado ano.
+     */
+    public function contratosPorAno(int $cliente, int $ano): View
+    {
+        $dados = [
+            ["cliente" => 1, "ano" => 2025, "contrato" => "CT-001"],
+            ["cliente" => 1, "ano" => 2026, "contrato" => "CT-002"],
+            ["cliente" => 2, "ano" => 2026, "contrato" => "CT-003"],
+        ];
+
+        $contratos = array_filter($dados, fn($c) =>
+            $c["cliente"] === $cliente && $c["ano"] === $ano
+        );
+
+        return view("clientes.contratos", compact("cliente", "ano", "contratos"));
+    }
+
+        /**
+     * Retorna os dados de origem da requisição.
+     */
+    public function origemRequisicao(Request $request): \Illuminate\Http\JsonResponse
+    {
+        return response()->json([
+            'ip' => $request->ip(),
+            'user_agent' => $request->userAgent()
+        ]);
+    }
+
+        /**
+     * Conta os parceiros industriais ativos.
+     */
+    public function auditoriaClientes(): \Illuminate\Http\JsonResponse
+    {
+        $total = Cliente::where("status", "ATIVO")->count();
+
+        return response()->json([
+            "parceiros_ativos" => $total
+        ]);
+    }
+
+        /**
+     * Altera o status do cliente entre ATIVO e SUSPENSO.
+     */
+    public function alterarStatus(Request $request, string $id): RedirectResponse
+    {
+        $cliente = Cliente::findOrFail((int) $id);
+
+        $novoStatus = $cliente->status === "ATIVO"
+            ? "SUSPENSO"
+            : "ATIVO";
+
+        $cliente->update(["status" => $novoStatus]);
+
+        return redirect()->route("clientes.index")
+            ->with("sucesso", "Status alterado para {$novoStatus}.");
+    }
 }
