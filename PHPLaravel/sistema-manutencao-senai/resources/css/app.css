@@ -7,3 +7,178 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+
+/* BADGES DE PRIORIDADE */
+
+.badge-prioridade {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+
+.badge-critica {
+    background: #991b1b;
+    color: #fecaca;
+}
+
+.badge-alta {
+    background: #854d0e;
+    color: #fef08a;
+}
+
+.badge-media {
+    background: #075985;
+    color: #bae6fd;
+}
+
+.badge-baixa {
+    background: #1e293b;
+    color: #94a3b8;
+}
+
+
+
+/* BADGES DE STATUS */
+
+.badge-status {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+
+.badge-operando {
+    background: #166534;
+    color: #bbf7d0;
+}
+
+.badge-andamento {
+    background: #854d0e;
+    color: #fef08a;
+}
+
+.badge-critica {
+    background: #991b1b;
+    color: #fecaca;
+}
+
+.badge-padrao {
+    background: #334155;
+    color: #cbd5e1;
+}
+
+
+
+/* CARDS DE INDICADORES */
+
+.card-kpi {
+    background: #0f172a;
+    padding: 18px;
+    border-radius: 8px;
+    border: 1px solid #334155;
+    text-align: center;
+}
+
+.card-kpi-titulo {
+    font-size: 0.78rem;
+    color: #94a3b8;
+    text-transform: uppercase;
+    font-weight: bold;
+    letter-spacing: 0.05em;
+}
+
+.card-kpi-valor {
+    display: block;
+    font-size: 1.9rem;
+    margin-top: 8px;
+}
+
+.card-kpi-subtitulo {
+    font-size: 0.75rem;
+    color: #64748b;
+    margin-top: 4px;
+    display: block;
+}
+
+
+/* LINHAS ALTERNADAS DAS TABELAS */
+
+.linha-par {
+    background: #1e293b;
+}
+
+.linha-impar {
+    background: #0f172a;
+}
+
+
+
+/* ALERTAS */
+
+.alert {
+    padding: 12px 16px;
+    border-left: 4px solid;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    font-size: 0.88rem;
+}
+
+.alert-danger {
+    border-color: #dc2626;
+    background: #7f1d1d;
+    color: #fecaca;
+}
+
+.alert-warning {
+    border-color: #d97706;
+    background: #78350f;
+    color: #fef3c7;
+}
+
+.alert-success {
+    border-color: #16a34a;
+    background: #14532d;
+    color: #bbf7d0;
+}
+
+.alert-info {
+    border-color: #0284c7;
+    background: #0c4a6e;
+    color: #bae6fd;
+}
+
+/* BARRA DE FILTROS */
+
+.barra-filtro {
+    background: #0f172a;
+    padding: 12px 18px;
+    border-radius: 6px;
+    border: 1px solid #334155;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.barra-filtro-titulo {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    font-weight: bold;
+}
+
+.filtro-link {
+    padding: 4px 10px;
+    font-size: 0.78rem;
+}
+
+.filtro-ativo {
+    background: #0284c7;
+}
+
+.filtro-inativo {
+    background: #334155;
+}
